@@ -59,7 +59,7 @@ function App() {
   };
 
   return <div className="page" id="top">
-    <div className="announcement"><span className="pulse" /> Termimus v{VERSION} is out <a href="/changelog.html#v{VERSION}">See what’s new <ArrowRight size={14} /></a></div>
+    <div className="announcement"><span className="pulse" /> Termimus v{VERSION} is out <a href={`/changelog.html#v${VERSION}`}>See what’s new <ArrowRight size={14} /></a></div>
     <header className="nav shell">
       <Logo />
       <nav className={menuOpen ? "nav-links open" : "nav-links"}>
