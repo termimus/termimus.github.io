@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { ArrowRight, Check, CloudCog, File, Folder, FolderSync, KeyRound, Laptop, Server, ShieldCheck, Waypoints } from "lucide-react";
+import { Check, CloudCog, File, Folder, FolderSync, KeyRound, Laptop, Server, ShieldCheck, Waypoints } from "lucide-react";
 import { MockWindow } from "./Mockup";
 
 type TabKey = "sftp" | "tunnels" | "twofa";
@@ -45,7 +45,7 @@ function SftpMock() {
       </div>)}
     </div>
     <div className="sftp-transfer">
-      <div><CloudCog size={13} /> Cloud-to-cloud · backup-2026-11.tar.gz</div>
+      <div><CloudCog size={13} /> Cloud-to-cloud: backup-2026-11.tar.gz</div>
       <div className="progress"><span /></div>
       <small>Transfers between remote servers are streamed directly through Termimus in memory.</small>
     </div>
@@ -95,7 +95,8 @@ export default function Showcase() {
   const [active, setActive] = useState<TabKey>("sftp");
   const tab = tabs.find((t) => t.key === active)!;
   return <section className="section shell showcase" id="showcase">
-    <div className="section-heading"><div><div className="eyebrow"><span className="eyebrow-line" /> NEW IN 0.9</div><h2>See it in action.<br /><span>Built for real servers.</span></h2></div><p>File transfers, tunnels, and logins that hold up when your infrastructure gets complicated.</p></div>
+    <h2>Built for real servers.</h2>
+    <p className="lead">File transfers, tunnels, and logins that hold up when your infrastructure gets complicated.</p>
     <div className="showcase-tabs" role="tablist" aria-label="Feature showcase">
       {tabs.map(({ key, label, icon: Icon }) => <button key={key} role="tab" id={`tab-${key}`} aria-controls={`panel-${key}`} aria-selected={active === key} className={active === key ? "active" : ""} onClick={() => setActive(key)}><Icon size={15} /> {label}</button>)}
     </div>
@@ -104,7 +105,7 @@ export default function Showcase() {
         <h3>{tab.title}</h3>
         <p>{tab.text}</p>
         <ul>{tab.points.map((p) => <li key={p}><Check size={14} /> {p}</li>)}</ul>
-        <a className="text-link" href="/changelog.html#v0.9.0">Full 0.9.0 release notes <ArrowRight size={16} /></a>
+        <a className="text-link" href="/changelog.html#v0.9.0">Full 0.9.0 release notes</a>
       </div>
       <div className="showcase-visual">{active === "sftp" ? <SftpMock /> : active === "tunnels" ? <TunnelMock /> : <TwoFaMock />}</div>
     </div>

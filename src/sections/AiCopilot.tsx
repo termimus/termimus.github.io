@@ -1,4 +1,4 @@
-import { ArrowRight, EyeOff, KeyRound, ShieldAlert, Sparkles, WifiOff } from "lucide-react";
+import { EyeOff, KeyRound, ShieldAlert, Sparkles, WifiOff } from "lucide-react";
 import { MockWindow } from "./Mockup";
 
 const pillars = [
@@ -9,16 +9,15 @@ const pillars = [
 ];
 
 export default function AiCopilot() {
-  return <section className="ai-section" id="ai">
+  return <section className="section" id="ai">
     <div className="shell ai-layout">
       <div className="ai-copy">
-        <div className="eyebrow"><span className="eyebrow-line" /> NEW IN 0.9 · AI COPILOT</div>
-        <h2>An AI copilot<br /><span>that asks first.</span></h2>
-        <p className="ai-lead">Type <code># what you want</code> right in the terminal and Copilot writes the command for that server. When something breaks, ask it to explain the error. You review every command before it runs.</p>
+        <h2>An AI copilot that asks first.</h2>
+        <p className="lead">Type <code># what you want</code> right in the terminal and Copilot writes the command for that server. When something breaks, ask it to explain the error. You review every command before it runs.</p>
         <div className="ai-pillars">
           {pillars.map(({ icon: Icon, title, text }) => <div className="ai-pillar" key={title}><Icon size={18} /><div><h3>{title}</h3><p>{text}</p></div></div>)}
         </div>
-        <a className="text-link" href="https://github.com/termimus/termimus-ssh#-ai-terminal-copilot-bring-your-own-key" target="_blank" rel="noreferrer">How AI Copilot works <ArrowRight size={16} /></a>
+        <a className="text-link" href="https://github.com/termimus/termimus-ssh#-ai-terminal-copilot-bring-your-own-key" target="_blank" rel="noreferrer">How AI Copilot works</a>
       </div>
 
       <div className="ai-visual">
